@@ -1,0 +1,39 @@
+name: test_task
+description: A new Flutter project.
+version: 1.0.0+1
+environment: 
+  sdk: ^3.6.0
+dependencies: 
+  flutter: 
+    sdk: flutter
+  flutter_localizations: 
+    sdk: flutter
+  flutter_svg: ^2.0.16
+  cached_network_image: ^3.4.1
+  get: ^4.6.6
+  shared_preferences: ^2.3.4
+  connectivity_plus: ^6.1.1
+  calendar_date_picker2: ^1.1.8
+dev_dependencies: 
+  flutter_test: 
+    sdk: flutter
+flutter: 
+  uses-material-design: true
+  assets: 
+    - assets/
+    - assets/images/
+  fonts: 
+    - family: Mulish
+      fonts: 
+        - asset: assets/fonts/MulishBold.ttf
+          weight: 700
+        - asset: assets/fonts/MulishRegular.ttf
+          weight: 400
+        - asset: assets/fonts/MulishMedium.ttf
+          weight: 500
+        - asset: assets/fonts/MulishSemiBold.ttf
+          weight: 600
+    - family: Manrope
+      fonts: 
+        - asset: assets/fonts/ManropeSemiBold.ttf
+          weight: 600
