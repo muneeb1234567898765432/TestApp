@@ -98,7 +98,6 @@ class AppNavigationScreen extends GetWidget<AppNavigationController> {
       ),
     );
   }
-  /// Common click event for bottomsheet
   void onTapBottomSheetTitle(BuildContext context, Widget className) {
     showModalBottomSheet(
       context: context,
@@ -109,7 +108,6 @@ class AppNavigationScreen extends GetWidget<AppNavigationController> {
       backgroundColor: Colors.transparent,
     );
   }
-  /// Common widget
   Widget _buildScreenTitle({
     required String screenTitle,
     Function? onTapScreenTitle,
@@ -144,7 +142,6 @@ class AppNavigationScreen extends GetWidget<AppNavigationController> {
       ),
     );
   }
-  /// Common click event
   void onTapScreenTitle(String routeName) {
     Get.toNamed(routeName);
   }

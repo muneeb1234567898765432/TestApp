@@ -50,10 +50,8 @@ class MoodFacePainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2;
 
-    // Draw face outline
     canvas.drawCircle(center, radius - 10.h, paint);
 
-    // Draw facial features based on mood
     switch (mood.toLowerCase()) {
       case 'calm':
         _drawCalmFace(canvas, center, paint);
@@ -82,7 +80,6 @@ class MoodFacePainter extends CustomPainter {
   }
 
   void _drawCalmFace(Canvas canvas, Offset center, Paint paint) {
-    // Closed eyes (smiling)
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx - 20.h, center.dy - 10.h), width: 20.h, height: 8.h),
       0, 3.14, false, paint,
@@ -92,13 +89,11 @@ class MoodFacePainter extends CustomPainter {
       0, 3.14, false, paint,
     );
     
-    // Small smile
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx, center.dy + 15.h), width: 30.h, height: 15.h),
       0, 3.14, false, paint,
     );
     
-    // Blush marks
     paint.style = PaintingStyle.fill;
     paint.color = Colors.pink.withOpacity(0.3);
     canvas.drawCircle(Offset(center.dx - 25.h, center.dy + 10.h), 5.h, paint);
@@ -109,16 +104,13 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Open eyes
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 10.h), 6.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 10.h), 6.h, paint);
     
-    // Pupils
     paint.style = PaintingStyle.fill;
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 10.h), 3.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 10.h), 3.h, paint);
     
-    // Big smile
     paint.style = PaintingStyle.stroke;
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx, center.dy + 15.h), width: 40.h, height: 20.h),
@@ -130,16 +122,13 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Wide open eyes
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 10.h), 8.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 10.h), 8.h, paint);
     
-    // Pupils
     paint.style = PaintingStyle.fill;
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 10.h), 4.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 10.h), 4.h, paint);
     
-    // Excited mouth (O shape)
     paint.style = PaintingStyle.stroke;
     canvas.drawCircle(Offset(center.dx, center.dy + 15.h), 12.h, paint);
   }
@@ -148,7 +137,6 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Angry eyebrows
     canvas.drawLine(
       Offset(center.dx - 30.h, center.dy - 25.h),
       Offset(center.dx - 10.h, center.dy - 20.h),
@@ -160,7 +148,6 @@ class MoodFacePainter extends CustomPainter {
       paint,
     );
     
-    // Narrow eyes
     canvas.drawLine(
       Offset(center.dx - 25.h, center.dy - 10.h),
       Offset(center.dx - 15.h, center.dy - 10.h),
@@ -172,7 +159,6 @@ class MoodFacePainter extends CustomPainter {
       paint,
     );
     
-    // Angry mouth
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx, center.dy + 15.h), width: 30.h, height: 15.h),
       3.14, 3.14, false, paint,
@@ -183,7 +169,6 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Droopy eyes
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx - 20.h, center.dy - 10.h), width: 15.h, height: 8.h),
       0, 3.14, false, paint,
@@ -193,7 +178,6 @@ class MoodFacePainter extends CustomPainter {
       0, 3.14, false, paint,
     );
     
-    // Sad mouth (upside down arc)
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx, center.dy + 15.h), width: 30.h, height: 15.h),
       3.14, 3.14, false, paint,
@@ -204,7 +188,6 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Worried eyebrows
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx - 20.h, center.dy - 25.h), width: 15.h, height: 8.h),
       0, 3.14, false, paint,
@@ -214,16 +197,13 @@ class MoodFacePainter extends CustomPainter {
       0, 3.14, false, paint,
     );
     
-    // Wide worried eyes
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 10.h), 7.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 10.h), 7.h, paint);
     
-    // Pupils looking up
     paint.style = PaintingStyle.fill;
     canvas.drawCircle(Offset(center.dx - 20.h, center.dy - 12.h), 3.h, paint);
     canvas.drawCircle(Offset(center.dx + 20.h, center.dy - 12.h), 3.h, paint);
     
-    // Worried mouth
     paint.style = PaintingStyle.stroke;
     canvas.drawLine(
       Offset(center.dx - 10.h, center.dy + 20.h),
@@ -236,7 +216,6 @@ class MoodFacePainter extends CustomPainter {
     paint.style = PaintingStyle.stroke;
     paint.color = Colors.black;
     
-    // Half-closed eyes
     canvas.drawLine(
       Offset(center.dx - 25.h, center.dy - 8.h),
       Offset(center.dx - 15.h, center.dy - 8.h),
@@ -248,13 +227,11 @@ class MoodFacePainter extends CustomPainter {
       paint,
     );
     
-    // Yawn mouth
     canvas.drawArc(
       Rect.fromCenter(center: Offset(center.dx, center.dy + 15.h), width: 25.h, height: 20.h),
       0, 3.14, false, paint,
     );
     
-    // Sleepy lines under eyes
     canvas.drawLine(
       Offset(center.dx - 20.h, center.dy - 2.h),
       Offset(center.dx - 10.h, center.dy - 2.h),

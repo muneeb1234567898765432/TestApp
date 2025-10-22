@@ -19,7 +19,6 @@ class MainNavigationScreen extends GetWidget<MainNavigationController> {
     );
   }
 
-  /// Get current page based on selected index
   Widget _getCurrentPage() {
     switch (controller.selectedIndex.value) {
       case 0: // Nutrition
@@ -35,7 +34,6 @@ class MainNavigationScreen extends GetWidget<MainNavigationController> {
     }
   }
 
-  /// Bottom Bar Widget
   Widget _buildBottomBar() {
     return SizedBox(
       width: double.maxFinite,

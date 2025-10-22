@@ -5,7 +5,6 @@ import '../../widgets/app_bar/appbar_subtitle.dart';
 import '../../widgets/app_bar/appbar_title.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import 'controller/training_calendar_controller.dart';
-// ignore_for_file: must_be_immutable
 class TrainingCalendarInitialPage extends StatefulWidget {
   TrainingCalendarInitialPage({Key? key}) : super(key: key);
   
@@ -16,7 +15,6 @@ class TrainingCalendarInitialPage extends StatefulWidget {
 class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPage> {
   TrainingCalendarController controller = Get.put(TrainingCalendarController());
   
-  // Track which day has which workout
   Map<String, Map<String, dynamic>?> workoutAssignments = {
     'Mon': {
       'type': 'Arms Workout',
@@ -147,13 +145,11 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
       ),
     );
   }
-  /// Build day row with drag and drop functionality
   Widget _buildDayRow(String day, String date) {
     final workout = workoutAssignments[day];
     
     return Row(
       children: [
-        // Day and date column
         Column(
           spacing: 2,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,24 +161,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
             ),
           ],
         ),
-        // // Vertical line
-        // Container(
-        //   width: 1.h,
-        //   height: 40.h,
-        //   color: Colors.white,
-        //   margin: EdgeInsets.only(left: 12.h, right: 8.h),
-        // ),
-        // Drag handle
-        // Container(
-        //   width: 4.h,
-        //   height: 20.h,
-        //   decoration: BoxDecoration(
-        //     color: Colors.white,
-        //     borderRadius: BorderRadius.circular(2.h),
-        //   ),
-        //   margin: EdgeInsets.only(right: 8.h),
-        // ),
-        // Workout card or empty space
         SizedBox(width: 14.h,),
         Expanded(
           child: workout != null 
@@ -193,7 +171,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
     );
   }
 
-  /// Build draggable workout card
   Widget _buildDraggableWorkoutCard(String day, Map<String, dynamic> workout) {
     return Draggable<Map<String, dynamic>>(
       data: workout,
@@ -257,18 +234,15 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
   }
 
 
-  /// Build drop zone for empty days
   Widget _buildDropZone(String day) {
     return DragTarget<Map<String, dynamic>>(
       onAccept: (workout) {
         setState(() {
-          // Remove workout from its current day
           for (String key in workoutAssignments.keys) {
             if (workoutAssignments[key] == workout) {
               workoutAssignments[key] = null;
             }
           }
-          // Add workout to new day
           workoutAssignments[day] = workout;
         });
       },
@@ -301,12 +275,10 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
     );
   }
 
-  /// Build workout card content
   Widget _buildWorkoutCardContent(Map<String, dynamic> workout) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Workout type tag
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.h, vertical: 4.h),
           decoration: BoxDecoration(
@@ -336,7 +308,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
           ),
         ),
         SizedBox(height: 8.h),
-        // Workout details
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -361,7 +332,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
     );
   }
 
-  /// Common widget
   Widget _buildNextWeekSummaryRow({
     required String eventDate,
     required String eventDuration,
@@ -384,7 +354,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
       ],
     );
   }
-  /// Section Widget
   PreferredSizeWidget _buildAppBar() {
     return CustomAppBar(
       title: AppbarTitle(
@@ -399,7 +368,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
       ],
     );
   }
-  /// Section Widget
   Widget _buildWeekSummaryColumn() {
     return SizedBox(
       width: double.maxFinite,
@@ -430,7 +398,6 @@ class _TrainingCalendarInitialPageState extends State<TrainingCalendarInitialPag
       ),
     );
   }
-  /// Section Widget
   Widget _buildNextWeekSummaryColumn() {
     return SizedBox(
       width: double.maxFinite,

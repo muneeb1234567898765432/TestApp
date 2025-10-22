@@ -26,7 +26,6 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
   String _currentFaceImage = ImageConstant.imgFace1;
   String _nextFaceImage = ImageConstant.imgFace2;
 
-  // Face images mapping based on mood/angle
   final List<String> _faceImages = [
     ImageConstant.imgFace1,
     ImageConstant.imgFace2, 
@@ -70,7 +69,6 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
   }
 
   void _updateFaceImage() {
-    // Map angle to face image index
     int faceIndex = _getFaceIndexFromAngle(widget.angle);
     String newFaceImage = _faceImages[faceIndex];
     
@@ -79,7 +77,6 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
         _nextFaceImage = newFaceImage;
       });
       
-      // Start fade and scale animations
       _fadeController.forward();
       _scaleController.forward().then((_) {
         setState(() {
@@ -92,15 +89,9 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
   }
 
   int _getFaceIndexFromAngle(double angle) {
-    // Normalize angle to 0-360
     double normalizedAngle = angle % 360;
     if (normalizedAngle < 0) normalizedAngle += 360;
     
-    // Map angle to face index based on mood mapping:
-    // Peaceful (0°): face1.png
-    // Happy (90°): face2.png  
-    // Content (180°): face3.png.png
-    // Calm (270°): face4.png.png
     if (normalizedAngle >= 0 && normalizedAngle < 90) {
       return 0; // face1.png - Peaceful
     } else if (normalizedAngle >= 90 && normalizedAngle < 180) {
@@ -126,7 +117,6 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
       height: 120.h,
       child: Stack(
         children: [
-          // Current face image - no container, just the image
           Center(
             child: CustomImageView(
               imagePath: _currentFaceImage,
@@ -135,7 +125,6 @@ class _AnimatedFaceWidgetState extends State<AnimatedFaceWidget>
               fit: BoxFit.contain,
             ),
           ),
-          // Next face image with fade and scale animation
           AnimatedBuilder(
             animation: Listenable.merge([_fadeAnimation, _scaleAnimation]),
             builder: (context, child) {

@@ -23,7 +23,6 @@ class TrainingCalendarScreen extends GetWidget<TrainingCalendarController> {
       ),
     );
   }
-  ///Handling page based on route
   Widget getCurrentPage(String currentRoute) {
     switch (currentRoute) {
       case AppRoutes.trainingCalendarInitialPage:

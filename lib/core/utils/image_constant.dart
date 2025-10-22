@@ -1,8 +1,5 @@
-// ignore_for_file: must_be_immutable
 class ImageConstant {
-  // Image folder path
   static String imagePath = 'assets/images';
-  // Common images
   static String imgFrame = '$imagePath/img_frame.svg';
   static String imgFrameBlueGray40001 =
       '$imagePath/Frame.svg';
@@ -21,12 +18,10 @@ class ImageConstant {
   static String imgGroup624902 = '$imagePath/img_group_624902.png';
   static String imageNotFound = 'assets/images/image_not_found.png';
   
-  // Face images
   static String imgFace1 = '$imagePath/face1.png';
   static String imgFace2 = '$imagePath/face2.png';
   static String imgFace3 = '$imagePath/face3.png.png';
   static String imgFace4 = '$imagePath/face4.png.png';
   
-  // Mood button
   static String imgMoodButton = '$imagePath/moodButton.png';
 }

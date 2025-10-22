@@ -23,7 +23,6 @@ class CustomCalendarWithBorder extends StatelessWidget {
           value: selectedDates,
           onValueChanged: onValueChanged,
         ),
-        // Custom overlay for selected date border
         if (selectedDates.isNotEmpty && selectedDates.first != null)
           _buildSelectedDateBorder(selectedDates.first!),
       ],
@@ -58,24 +57,19 @@ class SelectedDateBorderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Calculate the position of the selected date
     final firstDayOfMonth = DateTime(selectedDate.year, selectedDate.month, 1);
     final firstWeekStart = firstDayOfMonth.subtract(Duration(days: firstDayOfMonth.weekday - 1));
     final daysSinceFirstWeek = selectedDate.difference(firstWeekStart).inDays;
     
-    // Calculate grid position
     final row = (daysSinceFirstWeek / 7).floor();
     final col = daysSinceFirstWeek % 7;
     
-    // Calculate cell size with precise measurements
     final cellWidth = size.width / 7;
     final cellHeight = (size.height - 80) / 6; // Account for header, controls, and spacing
     
-    // Calculate center position with precise offset
     final centerX = (col + 0.5) * cellWidth;
     final centerY = 80 + (row + 0.5) * cellHeight; // 80 for header, controls, and spacing
     
-    // Draw border circle with precise sizing
     final paint = Paint()
       ..color = borderColor
       ..style = PaintingStyle.stroke

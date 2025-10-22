@@ -18,24 +18,19 @@ class MoodWheelWidget extends StatelessWidget {
     return Obx(() {
       return GestureDetector(
         onPanStart: (details) {
-          // Start tracking drag
         },
         onPanUpdate: (details) {
           final center = Offset(140.h, 140.h);
           final localPosition = details.localPosition - center;
-          // Calculate angle from center to touch point
           final angle = (atan2(localPosition.dy, localPosition.dx) * 180 / pi) + 90;
-          // Normalize angle to 0-360 range
           final normalizedAngle = (angle % 360 + 360) % 360;
           controller.onIndicatorDrag(normalizedAngle);
         },
         onPanEnd: (details) {
-          // End tracking drag
         },
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Color wheel background
             Container(
               width: 270.h,
               height: 280.h,
@@ -54,7 +49,6 @@ class MoodWheelWidget extends StatelessWidget {
               ),
             ),
           
-          // Face area inside the center
           Container(
             width: 200.h,
             height: 200.h,
@@ -71,7 +65,6 @@ class MoodWheelWidget extends StatelessWidget {
             ),
           ),
           
-          // Animated draggable indicator
           AnimatedIndicatorButton(
             position: _getIndicatorOffset(),
             isDragging: false, // You can track dragging state if needed

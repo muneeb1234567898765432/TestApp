@@ -10,7 +10,6 @@ import '../presentation/training_calendar_screen/training_calendar_screen.dart';
 import '../presentation/training_calendar_screen/training_calendar_initial_page.dart';
 import '../presentation/mood_calm_page/mood_calm_page.dart';
 import '../presentation/mood_calm_page/binding/mood_calm_binding.dart';
-// ignore_for_file: must_be_immutable
 class AppRoutes {
   static const String mainNavigationScreen = '/main_navigation_screen';
   static const String homeScreen = '/home_screen';

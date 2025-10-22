@@ -50,7 +50,6 @@ class _AnimatedIndicatorButtonState extends State<AnimatedIndicatorButton>
       curve: Curves.easeInOut,
     ));
     
-    // Start pulse animation
     _pulseController.repeat(reverse: true);
   }
 
@@ -90,11 +89,6 @@ class _AnimatedIndicatorButtonState extends State<AnimatedIndicatorButton>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   boxShadow: [
-                    // BoxShadow(
-                    //   color: Color(0xFF2196F3).withOpacity(0.4 + (_pulseAnimation.value * 0.3)),
-                    //   blurRadius: 15.h + (_pulseAnimation.value * 5.h),
-                    //   offset: Offset(0, 5.h),
-                    // ),
                     BoxShadow(
                       color: Colors.black.withOpacity(0.15),
                       blurRadius: 10.h,

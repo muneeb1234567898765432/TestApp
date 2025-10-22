@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/app_export.dart';
 import 'controller/home_screen_controller.dart';
-// ignore_for_file: must_be_immutable
 class HomeScreenBottomsheet extends StatelessWidget {
   HomeScreenBottomsheet(this.controller, {Key? key}) : super(key: key);
   HomeScreenController controller;
@@ -9,7 +8,6 @@ class HomeScreenBottomsheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildDecemberEventRow();
   }
-  /// Section Widget
   Widget _buildDecemberEventRow() {
     return Container(
       width: 392.h,

@@ -3,7 +3,6 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import '../../core/app_export.dart';
 import 'controller/calendar_controller.dart';
 import 'widgets/custom_calendar_with_border.dart';
-// ignore_for_file: must_be_immutable
 class CalendarBottomsheet extends StatelessWidget {
   CalendarBottomsheet(this.controller, {Key? key}) : super(key: key);
   CalendarController controller;
@@ -23,7 +22,6 @@ class CalendarBottomsheet extends StatelessWidget {
         spacing: 24,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Top drag handle
           Center(
             child: SizedBox(width: 60.h, child: Divider(color: appTheme.gray200)),
           ),

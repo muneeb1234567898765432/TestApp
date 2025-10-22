@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_export.dart';
 enum BottomBarEnum { Nutrition, Plan, Mood, Profile }
-// ignore_for_file: must_be_immutable
 class CustomBottomBar extends StatelessWidget {
   CustomBottomBar({Key? key, this.onChanged, this.selectedIndex}) : super(key: key);
   RxInt? selectedIndex;

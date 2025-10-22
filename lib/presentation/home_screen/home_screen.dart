@@ -36,14 +36,12 @@ class HomeScreen extends GetWidget<HomeScreenController> {
     );
   }
 
-  /// Top Bar Widget
   Widget _buildTopBar() {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 4.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Bell icon on the left
           Icon(
             Icons.notifications_outlined,
             color: appTheme.gray200,
@@ -76,14 +74,12 @@ class HomeScreen extends GetWidget<HomeScreenController> {
               ),
             ),
           ),
-          // Empty space to balance the layout
           SizedBox(width: 24.h),
         ],
       ),
     );
   }
 
-  /// Date Section Widget
   Widget _buildDateSection() {
     return Container(
       child: Row(
@@ -97,7 +93,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
     );
   }
 
-  /// Calendar Section Widget
   Widget _buildCalendarSection() {
     return Builder(
       builder: (context) {
@@ -106,7 +101,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
           child: Container(
             height: 50.h,
             child: Obx(() {
-              // Get the selected date
               final selectedDate = controller.selectedDate.value;
               final startOfWeek = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
               
@@ -184,7 +178,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
     );
   }
 
-  /// Workouts Section Widget
   Widget _buildWorkoutsSection() {
     return Container(
       child: Column(
@@ -197,7 +190,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
                 "Workouts",
                 style: CustomTextStyles.headlineSmallSemiBold,
               ),
-              // Temperature display
               Obx(() => Row(
                 children: [
                   Icon(
@@ -240,7 +232,7 @@ class HomeScreen extends GetWidget<HomeScreenController> {
           width: 1.h,
         ),
       ),
-      child: IntrinsicHeight( // ✅ gives height constraint to children
+      child: IntrinsicHeight(
         child: Row(
           children: [
 
@@ -296,7 +288,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
 
 
 
-  /// Show Calendar Bottom Sheet
   void _showCalendarBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -311,7 +302,6 @@ class HomeScreen extends GetWidget<HomeScreenController> {
     );
   }
 
-  /// Helper method to get month name
   String _getMonthName(int month) {
     const months = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

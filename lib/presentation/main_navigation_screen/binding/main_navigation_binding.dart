@@ -8,7 +8,6 @@ class MainNavigationBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => MainNavigationController());
-    // Initialize all screen bindings
     HomeScreenBinding().dependencies();
     TrainingCalendarBinding().dependencies();
     MoodCalmBinding().dependencies();

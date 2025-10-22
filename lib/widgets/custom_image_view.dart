@@ -30,7 +30,6 @@ class CustomImageView extends StatelessWidget {
     this.border,
     this.placeHolder = 'assets/images/image_not_found.png',
   });
-  ///[imagePath] is required parameter for showing image
   final String? imagePath;
   final double? height;
   final double? width;
@@ -60,7 +59,6 @@ class CustomImageView extends StatelessWidget {
       ),
     );
   }
-  ///build the image with border radius
   _buildCircleImage() {
     if (radius != null) {
       return ClipRRect(
@@ -71,7 +69,6 @@ class CustomImageView extends StatelessWidget {
       return _buildImageWithBorder();
     }
   }
-  ///build the image with border and border radius style
   _buildImageWithBorder() {
     if (border != null) {
       return Container(

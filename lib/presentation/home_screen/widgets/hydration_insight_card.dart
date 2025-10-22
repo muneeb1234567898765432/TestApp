@@ -13,7 +13,6 @@ class HydrationInsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // padding: EdgeInsets.all(20.h),
       decoration: BoxDecoration(
         color: appTheme.blueGray900,
         borderRadius: BorderRadius.circular(16.h),
@@ -25,7 +24,6 @@ class HydrationInsightCard extends StatelessWidget {
             padding: const EdgeInsets.all(20.0),
             child: Row(
               children: [
-                // Left side - Hydration percentage and title
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +61,6 @@ class HydrationInsightCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Right side - Hydration scale
                 _buildHydrationScale(),
               ],
             ),
@@ -72,7 +69,6 @@ class HydrationInsightCard extends StatelessWidget {
           SizedBox(height: 10.h,),
 
           Container(
-            // margin: EdgeInsets.only(top: 16.h),
             width: double.infinity,
             padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.h),
             decoration: BoxDecoration(
@@ -93,17 +89,13 @@ class HydrationInsightCard extends StatelessWidget {
     );
   }
 
-  /// Hydration Scale Widget
-  /// Hydration Scale Widget (Styled like the image)
   Widget _buildHydrationScale() {
     return Container(
       width: 200,
       height: 100,
-      // color: const Color(0xFF1C1C1E), // Dark background
       child: Stack(
         alignment: Alignment.centerLeft,
         children: [
-          // Dashed vertical scale line
           Positioned(
             left: 35,
             top: 10,
@@ -131,7 +123,6 @@ class HydrationInsightCard extends StatelessWidget {
             ),
           ),
 
-          // Markers and labels (0L, 2L)
           Positioned(
             left: 10,
             top: 0,
@@ -139,7 +130,6 @@ class HydrationInsightCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Top (2L)
                 Row(
                   children: [
                     Container(
@@ -157,7 +147,6 @@ class HydrationInsightCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Middle (1L)
                 Row(
                   children: [
                     Container(
@@ -175,7 +164,6 @@ class HydrationInsightCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Bottom (0L)
                 Row(
                   children: [
                     Container(
@@ -197,7 +185,6 @@ class HydrationInsightCard extends StatelessWidget {
             ),
           ),
 
-          // Horizontal line (bottom)
           Positioned(
             bottom: 5,
             left: 35,
@@ -208,7 +195,6 @@ class HydrationInsightCard extends StatelessWidget {
             ),
           ),
 
-          // Current value text (bottom-right)
           const Positioned(
             bottom: 0,
             right: 0,
@@ -227,7 +213,6 @@ class HydrationInsightCard extends StatelessWidget {
   }
 
 
-  /// Show Hydration Log Dialog
   void _showHydrationLogDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -265,7 +250,6 @@ class HydrationInsightCard extends StatelessWidget {
     );
   }
 
-  /// Hydration Button Widget
   Widget _buildHydrationButton(BuildContext context, String label, int amount) {
     return GestureDetector(
       onTap: () {

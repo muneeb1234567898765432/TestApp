@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import '../core/app_export.dart';
 class AppDecoration {
-  // Fill decorations
   static BoxDecoration get fillBlack => BoxDecoration(color: appTheme.black900);
   static BoxDecoration get fillGray => BoxDecoration(color: appTheme.gray800);
   static BoxDecoration get fillSecondaryContainer =>
       BoxDecoration(color: theme.colorScheme.secondaryContainer);
-  // Outline decorations
   static BoxDecoration get outline =>
       BoxDecoration(color: theme.colorScheme.secondaryContainer);
   static BoxDecoration get outlineGray => BoxDecoration(
@@ -32,10 +30,8 @@ class AppDecoration {
   );
 }
 class BorderRadiusStyle {
-  // Custom borders
   static BorderRadius get customBorderTL32 =>
       BorderRadius.vertical(top: Radius.circular(32.h));
-  // Rounded borders
   static BorderRadius get roundedBorder3 => BorderRadius.circular(3.h);
   static BorderRadius get roundedBorder8 => BorderRadius.circular(8.h);
 }

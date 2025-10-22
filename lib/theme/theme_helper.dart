@@ -2,29 +2,21 @@ import 'package:flutter/material.dart';
 import '../core/app_export.dart';
 LightCodeColors get appTheme => ThemeHelper().themeColor();
 ThemeData get theme => ThemeHelper().themeData();
-/// Helper class for managing themes and colors.
-// ignore_for_file: must_be_immutable
 class ThemeHelper {
-  // The current app theme
   var _appTheme = PrefUtils().getThemeData();
-  // A map of custom color themes supported by the app
   Map<String, LightCodeColors> _supportedCustomColor = {
     'lightCode': LightCodeColors(),
   };
-  // A map of color schemes supported by the app
   Map<String, ColorScheme> _supportedColorScheme = {
     'lightCode': ColorSchemes.lightCodeColorScheme,
   };
-  /// Changes the app theme to [_newTheme].
   void changeTheme(String _newTheme) {
     PrefUtils().setThemeData(_newTheme);
     Get.forceAppUpdate();
   }
-  /// Returns the lightCode colors for the current theme.
   LightCodeColors _getThemeColors() {
     return _supportedCustomColor[_appTheme] ?? LightCodeColors();
   }
-  /// Returns the current theme data.
   ThemeData _getThemeData() {
     var colorScheme =
         _supportedColorScheme[_appTheme] ?? ColorSchemes.lightCodeColorScheme;
@@ -50,12 +42,9 @@ class ThemeHelper {
       ),
     );
   }
-  /// Returns the lightCode colors for the current theme.
   LightCodeColors themeColor() => _getThemeColors();
-  /// Returns the current theme data.
   ThemeData themeData() => _getThemeData();
 }
-/// Class containing the supported text theme styles.
 class TextThemes {
   static TextTheme textTheme(ColorScheme colorScheme) => TextTheme(
     bodyLarge: TextStyle(
@@ -120,7 +109,6 @@ class TextThemes {
     ),
   );
 }
-/// Class containing the supported color schemes.
 class ColorSchemes {
   static final lightCodeColorScheme = ColorScheme.light(
     primary: Color(0XFFFFFFFF),
@@ -132,11 +120,8 @@ class ColorSchemes {
     onSecondaryContainer: Color(0XFF47B2FF),
   );
 }
-/// Class containing custom colors for a lightCode theme.
 class LightCodeColors {
-  // Black
   Color get black900 => Color(0XFF000000);
-  // BlueGray
   Color get blueGray300 => Color(0XFFA1A5B7);
   Color get blueGray400 => Color(0XFF7A7C90);
   Color get blueGray40001 => Color(0XFF797C90);
@@ -144,27 +129,19 @@ class LightCodeColors {
   Color get blueGray60001 => Color(0XFF66667E);
   Color get blueGray900 => Color(0XFF272939);
   Color get blueGray90001 => Color(0XFF282A39);
-  // DeepOrange
   Color get deepOrange100 => Color(0XFFF0CFC4);
-  // Gray
   Color get gray200 => Color(0XFFEBEBEB);
   Color get gray50 => Color(0XFFFAFAFA);
   Color get gray800 => Color(0XFF3D3E46);
   Color get gray80001 => Color(0XFF3F3F3F);
-  // Green
   Color get greenA700 => Color(0XFF1FB66E);
   Color get greenA70001 => Color(0XFF20B76F);
-  // Orange
   Color get orange300 => Color(0XFFF3B642);
-  // Pink
   Color get pink200 => Color(0XFFF28DB3);
-  // Purple
   Color get purpleA200 => Color(0XFFC447FF);
-  // Teal
   Color get teal400 => Color(0XFF32A9B6);
   Color get teal40001 => Color(0XFF18AA98);
   Color get teal50 => Color(0XFFE2F0ED);
   Color get tealA200 => Color(0XFF47FFF5);
-  // White
   Color get whiteA700 => Color(0XFFFDFDFD);
 }

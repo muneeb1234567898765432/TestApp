@@ -6,7 +6,6 @@ import 'controller/mood_calm_controller.dart';
 import 'models/mood_calm_model.dart';
 import 'widgets/mood_wheel_widget.dart';
 
-// ignore_for_file: must_be_immutable
 class MoodCalmPage extends StatelessWidget {
   MoodCalmPage({Key? key}) : super(key: key);
   final MoodCalmController controller =
@@ -24,7 +23,6 @@ class MoodCalmPage extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              /// 🌈 Top soft light gradient effect
               Positioned(
                 top: 0,
                 left: 0,
@@ -48,16 +46,13 @@ class MoodCalmPage extends StatelessWidget {
                 ),
               ),
 
-              /// 🌙 Main Content
               SizedBox(
                 width: double.maxFinite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Time already shown by iOS bar, so we just keep space
                     SizedBox(height: 16.h),
 
-                    // Title Section
                     Text(
                       "Mood",
                       style: theme.textTheme.headlineLarge!.copyWith(
@@ -88,13 +83,11 @@ class MoodCalmPage extends StatelessWidget {
                     ),
                     SizedBox(height: 36.h),
 
-                    // Mood Wheel
                     Center(
                       child: MoodWheelWidget(controller: controller),
                     ),
                     SizedBox(height: 24.h),
 
-                    // Current Mood
                     Align(
                       alignment: Alignment.center,
                       child: Obx(
@@ -107,7 +100,6 @@ class MoodCalmPage extends StatelessWidget {
 
                     const Spacer(),
 
-                    // Continue Button
                     CustomElevatedButton(
                       height: 48.h,
                       text: "Continue",
